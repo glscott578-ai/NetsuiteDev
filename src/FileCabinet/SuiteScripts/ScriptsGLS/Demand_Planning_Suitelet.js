@@ -14,7 +14,7 @@ define(['N/ui/serverWidget', 'N/search', 'N/format', 'N/log', 'N/url'], function
       title: 'Demand Planning',
       hideNavBar: false,
     });
-    form.clientScriptFileId = 370322;
+    form.clientScriptModulePath = 'SuiteScripts/ScriptsGLS/Demand_Planning_Client.js';
 
     var htmlField = form.addField({
       id: 'custpage_html_field',

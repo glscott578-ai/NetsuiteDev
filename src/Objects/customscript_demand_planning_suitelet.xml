@@ -12,7 +12,6 @@
       <allemployees>T</allemployees>
       <allpartners>F</allpartners>
       <allroles>T</allroles>
-      <audslctrole>[scriptid=customrole_appf_mpi_employeecenter]|[scriptid=customrole1079_0]|NETSUITE_SUPPORT_CENTER__BASIC|NETSUITE_SUPPORT_CENTER|ONLINE_FORM_USER</audslctrole>
       <eventtype></eventtype>
       <isdeployed>T</isdeployed>
       <isonline>F</isonline>
