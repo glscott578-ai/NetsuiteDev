@@ -1,0 +1,32 @@
+---
+alwaysApply: true
+Always write SuiteScript 2.1.
+
+Use define([...], (...) => {}) syntax.
+
+Prefer SuiteQL over N/search when possible.
+
+Use const and let instead of var.
+
+Include JSDoc comments.
+
+Consider governance usage and optimization.
+
+Do not hardcode internal IDs unless explicitly provided.
+
+Never invent custom field IDs.
+
+For User Event scripts, check context.type before running logic.
+
+For Client Scripts, do not use server-only modules.
+
+For Map/Reduce scripts, keep getInputData, map, reduce, and summarize clearly separated.
+
+Generate deployable NetSuite code only.
+
+When creating XML objects for SDF, follow Oracle's schema exactly.
+
+Prefer SuiteScript 2.1 with @NApiVersion 2.1.
+
+When generating SuiteQL, use parameterized queries whenever possible.
+---
