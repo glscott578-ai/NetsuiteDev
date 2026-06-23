@@ -130,7 +130,7 @@ define(['N/ui/serverWidget', 'N/search', 'N/format', 'N/log', 'N/url'], function
       var locationCount = locationIds.length;
       xml += '<tr class="totalrow' + rowType + '">';
       xml += '<td rowspan="' + locationCount + '" style="text-decoration: underline solid black;" id="' + x + '">';
-      xml += '<a href="https://4961221.app.netsuite.com/app/common/item/item.nl?id=' + x + '&whence=" target="_blank">' + obj[x]['itemName'] + '</a>';
+      xml += '<a href="/app/common/item/item.nl?id=' + x + '&whence=" target="_blank">' + obj[x]['itemName'] + '</a>';
       xml += '<br>';
       xml += '<a class="detail" href="' + suiteletURL + '" target="_blank">View Detail</a>';
       xml += '</td>';

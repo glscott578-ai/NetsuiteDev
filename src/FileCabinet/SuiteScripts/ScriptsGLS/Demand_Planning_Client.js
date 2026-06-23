@@ -17,7 +17,22 @@ define(['N/log', 'N/url', 'N/format', 'N/search'], function (log, url, format, s
   function addRemoveForecasts() {
     var buttonValue = jQuery(this).val();
     var parameter = buttonValue == 'Exclude Forecasts' ? 'excluded' : 'included';
-    window.location.assign('https://4961221.app.netsuite.com/app/site/hosting/scriptlet.nl?script=982&deploy=1&forecasts=' + parameter);
+    window.location.assign(
+      url.resolveScript({
+        scriptId: 'customscript_demand_planning_suitelet',
+        deploymentId: 'customdeploy1',
+        params: {
+          forecasts: parameter,
+        },
+      })
+    );
+  }
+
+  function getTransactionUrl(recordType, recordId) {
+    return url.resolveRecord({
+      recordType: recordType,
+      recordId: recordId,
+    }) + '&whence=';
   }
 
   function getLabelHTML(obj) {
@@ -32,8 +47,7 @@ define(['N/log', 'N/url', 'N/format', 'N/search'], function (log, url, format, s
       poLines = 'Scheduled to Arrive:<table class="labelTable">';
       for (i = 0; i < obj['arriving'].length; i++) {
         poLines += '<tr><td>';
-        poLines += '<a style="color: aqua; text-decoration: underline;" href="https://4961221.app.netsuite.com/app/accounting/transactions/';
-        poLines += obj['arriving'][i].type + '.nl?id=' + obj['arriving'][i].id + '&whence=" target="_blank">' + obj['arriving'][i].name + '</a></td>';
+        poLines += '<a style="color: aqua; text-decoration: underline;" href="' + getTransactionUrl(obj['arriving'][i].type, obj['arriving'][i].id) + '" target="_blank">' + obj['arriving'][i].name + '</a></td>';
         poLines += '<td>' + obj['arriving'][i].entity + '</td>';
         poLines += '<td><b>' + obj['arriving'][i].qty + '</b></td>';
         poLines += '</tr>';
@@ -45,8 +59,7 @@ define(['N/log', 'N/url', 'N/format', 'N/search'], function (log, url, format, s
       soLines = 'Scheduled to Ship:<br><table class="labelTable">';
       for (i = 0; i < obj['committed'].length; i++) {
         soLines += '<tr><td>';
-        soLines += '<a style="color: aqua; text-decoration: underline;" href="https://4961221.app.netsuite.com/app/accounting/transactions/';
-        soLines += obj['committed'][i].type + '.nl?id=' + obj['committed'][i].id + '&whence=" target="_blank">' + obj['committed'][i].name + '</a>';
+        soLines += '<a style="color: aqua; text-decoration: underline;" href="' + getTransactionUrl(obj['committed'][i].type, obj['committed'][i].id) + '" target="_blank">' + obj['committed'][i].name + '</a>';
         soLines += '<td>' + obj['committed'][i].entity + '</td>';
         soLines += '<td>' + obj['committed'][i].rep + '</td>';
         soLines += '<td><b>' + Math.abs(obj['committed'][i].qty) + '</b></td>';
@@ -58,8 +71,7 @@ define(['N/log', 'N/url', 'N/format', 'N/search'], function (log, url, format, s
       forecastLines = 'Forecasted:<br><table class="labelTable">';
       for (i = 0; i < obj['forecast'].length; i++) {
         forecastLines += '<tr><td>';
-        forecastLines += '<a style="color: aqua; text-decoration: underline;" href="https://4961221.app.netsuite.com/app/accounting/transactions/';
-        forecastLines += obj['forecast'][i].type + '.nl?id=' + obj['forecast'][i].id + '&whence=" target="_blank">' + obj['forecast'][i].name + '</a>';
+        forecastLines += '<a style="color: aqua; text-decoration: underline;" href="' + getTransactionUrl(obj['forecast'][i].type, obj['forecast'][i].id) + '" target="_blank">' + obj['forecast'][i].name + '</a>';
         forecastLines += '<td>' + obj['forecast'][i].entity + '</td>';
         forecastLines += '<td>' + obj['forecast'][i].rep + '</td>';
         forecastLines += '<td>' + obj['forecast'][i].probability + '</td>';
